@@ -1,0 +1,3174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7K English - Prose Lessons</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #7B68EE;
+            --accent-color: #FF6B6B;
+            --success-color: #4CAF50;
+            --warning-color: #FFA726;
+            --info-color: #29B6F6;
+            --dark-bg: #1a1a2e;
+            --card-bg: #ffffff;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --border-color: #e0e0e0;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+            margin-right: 70px; /* Space for sidebar */
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-right: 20px; /* Reduced padding to close gap */
+        }
+
+        /* Header */
+        .lesson-header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .lesson-info h1 {
+            color: var(--text-primary);
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .lesson-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .progress-ring {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: conic-gradient(var(--success-color) 0deg, var(--border-color) 0deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .progress-ring::after {
+            content: attr(data-progress) '%';
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(10px);
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 2px solid var(--border-color);
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .tab-btn:hover:not(.active) {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Story Content */
+        .story-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+
+        .story-content p {
+            margin-bottom: 20px;
+        }
+
+        .story-content .paragraph-number {
+            display: inline-block;
+            background: var(--info-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        /* Summary Box */
+        .summary-box {
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            border-left: 4px solid var(--info-color);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .summary-box h3 {
+            color: var(--info-color);
+            margin-bottom: 10px;
+        }
+
+        /* Key Points */
+        .key-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .key-point {
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .key-point:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .key-point h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .key-point ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .key-point li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .key-point li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Flashcards */
+        .flashcards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .flashcard {
+            background: white;
+            border-radius: 15px;
+            min-height: 200px;
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .flashcard-front {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .flashcard-back {
+            background: linear-gradient(135deg, var(--success-color), var(--info-color));
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .flashcard h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .flashcard p {
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* MCQ Questions */
+        .mcq-container {
+            display: grid;
+            gap: 30px;
+        }
+
+        .mcq-question {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow-md);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .mcq-question.correct {
+            border-color: var(--success-color);
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .mcq-question.incorrect {
+            border-color: var(--accent-color);
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .options-container {
+            display: grid;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option:hover {
+            border-color: var(--primary-color);
+            background: rgba(74, 144, 226, 0.1);
+        }
+
+        .option.selected {
+            border-color: var(--primary-color);
+            background: rgba(74, 144, 226, 0.2);
+        }
+
+        .option.correct {
+            border-color: var(--success-color);
+            background: rgba(76, 175, 80, 0.2);
+        }
+
+        .option.incorrect {
+            border-color: var(--accent-color);
+            background: rgba(255, 107, 107, 0.2);
+        }
+
+        .option-letter {
+            background: var(--primary-color);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .explanation {
+            background: rgba(116, 75, 162, 0.1);
+            border-left: 4px solid var(--secondary-color);
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        .explanation h5 {
+            color: var(--secondary-color);
+            margin-bottom: 8px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--primary-color);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin: 30px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: calc(50% + 30px);
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: calc(50% + 30px);
+            text-align: left;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            border: 3px solid white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+            max-width: 45%;
+        }
+
+        .timeline-content h4 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        /* Concept Map */
+        .concept-map {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            min-height: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .central-concept {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px 30px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            z-index: 10;
+        }
+
+        .concept-node {
+            position: absolute;
+            background: white;
+            border: 3px solid var(--primary-color);
+            padding: 15px 20px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 5;
+        }
+
+        .concept-node:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+            background: rgba(74, 144, 226, 0.1);
+        }
+
+        .concept-line {
+            position: absolute;
+            height: 2px;
+            background: var(--primary-color);
+            z-index: 1;
+            opacity: 0.7;
+        }
+
+        /* Poetic Devices */
+        .devices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .device-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .device-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .device-name {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .device-definition {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .device-example {
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 3px solid var(--accent-color);
+            padding: 10px 15px;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: var(--text-primary);
+        }
+
+        /* Score Display */
+        .score-display {
+            background: linear-gradient(135deg, var(--success-color), var(--info-color));
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .score-display.show {
+            display: block;
+            animation: bounceIn 0.5s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--accent-color);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .lesson-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .tabs-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .tab-btn {
+                width: 100%;
+                justify-content: center;
+                max-width: 300px;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 50px;
+                margin-right: 0;
+                text-align: left;
+                max-width: calc(100% - 60px);
+            }
+
+            .timeline-marker {
+                left: 20px;
+            }
+
+            .concept-map {
+                min-height: 300px;
+            }
+
+            .concept-node {
+                position: relative !important;
+                margin: 10px;
+                display: inline-block;
+            }
+
+            .concept-line {
+                display: none;
+            }
+
+            .central-concept {
+                position: relative;
+                transform: none;
+                margin-bottom: 20px;
+            }
+
+            /* Reels mobile adjustments */
+            .reels-container {
+                padding: 10px;
+            }
+
+            .reel-card {
+                min-height: 400px;
+                font-size: 0.95rem;
+            }
+
+            .reels-controls {
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 0 20px;
+            }
+
+            .reel-control-btn {
+                transform: rotate(90deg);
+            }
+
+            /* Sidebar mobile adjustments */
+            .container {
+                padding-right: 20px; /* Consistent padding on mobile */
+            }
+
+            body {
+                margin-right: 60px;
+            }
+
+            .sidebar {
+                width: 60px;
+            }
+
+            .nav-item {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .nav-item span {
+                font-size: 0.7rem !important;
+            }
+
+            /* Hide tooltips on mobile */
+            .nav-item[data-tooltip]::after {
+                display: none;
+            }
+
+            /* Fullscreen reels mobile */
+            .fullscreen-reel-card {
+                width: 95%;
+                padding: 30px 20px;
+            }
+
+            .fullscreen-reel-card h3 {
+                font-size: 1.8rem;
+            }
+
+            .fullscreen-reel-card .reel-content {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Study Reels Styles */
+        .reels-container {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: var(--shadow-lg);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .reels-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .reel-control-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .reel-control-btn:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .reel-control-btn:active {
+            transform: scale(0.95);
+        }
+
+        .reel-counter {
+            background: rgba(74, 144, 226, 0.1);
+            color: var(--primary-color);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .reels-viewer {
+            height: 600px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .reel-card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            transition: all 0.5s ease;
+            transform: translateY(100%);
+            opacity: 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .reel-card.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .reel-card.previous {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+
+        /* Colorful gradient backgrounds */
+        .reel-card:nth-child(8n+1) {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .reel-card:nth-child(8n+2) {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .reel-card:nth-child(8n+3) {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .reel-card:nth-child(8n+4) {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .reel-card:nth-child(8n+5) {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .reel-card:nth-child(8n+6) {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: var(--text-primary);
+        }
+
+        .reel-card:nth-child(8n+7) {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: var(--text-primary);
+        }
+
+        .reel-card:nth-child(8n+8) {
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+        }
+
+        .reel-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .reel-card .reel-content {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            max-width: 400px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .reel-card .reel-type {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+        }
+
+        .reel-card .reel-progress {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .reel-card .reel-progress-bar {
+            height: 100%;
+            background: white;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .reels-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .reels-actions .btn {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Reel card animations */
+        @keyframes slideInUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOutUp {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+        }
+
+        .reel-card.slide-in {
+            animation: slideInUp 0.5s ease;
+        }
+
+        .reel-card.slide-out {
+            animation: slideOutUp 0.5s ease;
+        }
+
+        /* Auto-play indicator */
+        .auto-play-active {
+            background: linear-gradient(135deg, var(--success-color), var(--info-color)) !important;
+        }
+
+        .learned-indicator {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--success-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: none;
+        }
+
+        .reel-card.learned .learned-indicator {
+            display: block;
+        }
+
+        .reel-card.learned {
+            filter: grayscale(0.3);
+            opacity: 0.8;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            height: 100vh;
+            width: 70px;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .sidebar-content {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 0;
+        }
+
+        .sidebar-top,
+        .sidebar-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Navigation Items */
+        .nav-item {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 1.3rem;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.4);
+        }
+
+        .nav-item.back-nav {
+            background: linear-gradient(135deg, var(--accent-color), #ff8a80);
+        }
+
+        .nav-item.back-nav:hover {
+            background: linear-gradient(135deg, #ff5252, var(--accent-color));
+        }
+
+        /* Tooltip */
+        .nav-item[data-tooltip] {
+            position: relative;
+        }
+
+        .nav-item[data-tooltip]::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            right: calc(100% + 10px);
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 1001;
+        }
+
+        .nav-item[data-tooltip]:hover::after {
+            opacity: 1;
+        }
+
+        /* Full Screen Reels Viewer */
+        .fullscreen-reels {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+        }
+
+        .fullscreen-reels.active {
+            display: flex;
+        }
+
+        .fullscreen-header {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .fullscreen-back-btn {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .fullscreen-back-btn:hover {
+            background: rgba(0, 0, 0, 0.8);
+            transform: scale(1.1);
+        }
+
+        .fullscreen-info {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            font-size: 0.9rem;
+        }
+
+        .fullscreen-reels-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fullscreen-reel-card {
+            width: 90%;
+            max-width: 500px;
+            height: 80%;
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            transition: all 0.5s ease;
+            transform: translateY(0);
+        }
+
+        .fullscreen-reel-card h3 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .fullscreen-reel-card .reel-content {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            max-width: 400px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .fullscreen-reel-card .reel-type {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+        }
+
+        .swipe-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .swipe-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Touch/Swipe animations */
+        .swipe-up {
+            animation: swipeUpOut 0.5s ease;
+        }
+
+        .swipe-down {
+            animation: swipeDownOut 0.5s ease;
+        }
+
+        .swipe-in-up {
+            animation: swipeInUp 0.5s ease;
+        }
+
+        .swipe-in-down {
+            animation: swipeInDown 0.5s ease;
+        }
+
+        @keyframes swipeUpOut {
+            to { transform: translateY(-100vh); opacity: 0; }
+        }
+
+        @keyframes swipeDownOut {
+            to { transform: translateY(100vh); opacity: 0; }
+        }
+
+        @keyframes swipeInUp {
+            from { transform: translateY(100vh); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes swipeInDown {
+            from { transform: translateY(-100vh); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="lesson-header">
+            <div class="header-left">
+                <button class="back-btn" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Lessons
+                </button>
+                <div class="lesson-info">
+                    <h1 id="lesson-title">Loading...</h1>
+                    <p class="lesson-subtitle" id="lesson-subtitle">Comprehensive English Learning</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="progress-ring" data-progress="0" id="progress-ring">
+                    <i class="fas fa-trophy"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <div class="tabs-container">
+                <button class="tab-btn active" onclick="showTab('story')">
+                    <i class="fas fa-book"></i> Story
+                </button>
+                <button class="tab-btn" onclick="showTab('summary')">
+                    <i class="fas fa-list-alt"></i> Summary
+                </button>
+                <button class="tab-btn" onclick="showTab('keypoints')">
+                    <i class="fas fa-key"></i> Key Points
+                </button>
+                <button class="tab-btn" onclick="showTab('flashcards')">
+                    <i class="fas fa-clone"></i> Flashcards
+                </button>
+                <button class="tab-btn" onclick="showTab('mcq')">
+                    <i class="fas fa-question-circle"></i> MCQ Quiz
+                </button>
+                <button class="tab-btn" onclick="showTab('timeline')">
+                    <i class="fas fa-timeline"></i> Timeline
+                </button>
+                <button class="tab-btn" onclick="showTab('concept-map')">
+                    <i class="fas fa-project-diagram"></i> Concept Map
+                </button>
+                <button class="tab-btn" onclick="showTab('devices')">
+                    <i class="fas fa-magic"></i> Literary Devices
+                </button>
+                <button class="tab-btn" onclick="showTab('reels')">
+                    <i class="fas fa-play-circle"></i> Study Reels
+                </button>
+            </div>
+        </nav>
+
+        <!-- Story Section -->
+        <section id="story-section" class="content-section active">
+            <h2 class="section-title">
+                <i class="fas fa-book-open"></i>
+                Complete Story
+            </h2>
+            <div class="story-content" id="story-content">
+                <!-- Story content will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Summary Section -->
+        <section id="summary-section" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-list-alt"></i>
+                Story Summary
+            </h2>
+            <div class="summary-box" id="summary-content">
+                <!-- Summary content will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Key Points Section -->
+        <section id="keypoints-section" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-key"></i>
+                Key Points & Analysis
+            </h2>
+            <div class="key-points" id="keypoints-content">
+                <!-- Key points will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Flashcards Section -->
+        <section id="flashcards-section" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-clone"></i>
+                Vocabulary Flashcards
+            </h2>
+            <div class="flashcards-grid" id="flashcards-content">
+                <!-- Flashcards will be loaded here -->
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="shuffleFlashcards()">
+                    <i class="fas fa-shuffle"></i> Shuffle Cards
+                </button>
+                <button class="btn" onclick="resetFlashcards()">
+                    <i class="fas fa-redo"></i> Reset All
+                </button>
+            </div>
+        </section>
+
+        <!-- MCQ Section -->
+        <section id="mcq-section" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-question-circle"></i>
+                Multiple Choice Quiz
+            </h2>
+            <div class="score-display" id="score-display"></div>
+            <div class="mcq-container" id="mcq-content">
+                <!-- MCQ questions will be loaded here -->
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-success" onclick="checkAllAnswers()">
+                    <i class="fas fa-check"></i> Check Answers
+                </button>
+                <button class="btn btn-secondary" onclick="resetQuiz()">
+                    <i class="fas fa-redo"></i> Reset Quiz
+                </button>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline-section" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-timeline"></i>
+                Story Timeline
+            </h2>
+            <div class="timeline" id="timeline-content">
+                <!-- Timeline will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Concept Map Section -->
+        <section id="concept-map-section" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-project-diagram"></i>
+                Concept Map
+            </h2>
+            <div class="concept-map" id="concept-map-content">
+                <!-- Concept map will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Literary Devices Section -->
+        <section id="devices-section" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-magic"></i>
+                Literary Devices
+            </h2>
+            <div class="devices-grid" id="devices-content">
+                <!-- Literary devices will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Study Reels Section -->
+        <section id="reels-section" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-play-circle"></i>
+                Study Reels - Spaced Repetition
+            </h2>
+            <div class="reels-container">
+                <div class="reels-controls">
+                    <button class="reel-control-btn" onclick="previousReel()">
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                    <span class="reel-counter" id="reel-counter">1 / 20</span>
+                    <button class="reel-control-btn" onclick="nextReel()">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+                <div class="reels-viewer" id="reels-viewer">
+                    <!-- Reels will be loaded here -->
+                </div>
+                <div class="reels-actions">
+                    <button class="btn btn-secondary" onclick="shuffleReels()">
+                        <i class="fas fa-shuffle"></i> Shuffle
+                    </button>
+                    <button class="btn" onclick="autoPlayReels()">
+                        <i class="fas fa-play"></i> Auto Play
+                    </button>
+                    <button class="btn btn-success" onclick="markAsLearned()">
+                        <i class="fas fa-check"></i> Learned
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Right Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-content">
+            <!-- Top Icons -->
+            <div class="sidebar-top">
+                <button class="nav-item back-nav" data-tooltip="Back to Home" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <button class="nav-item" data-tooltip="1.1 Astrologer's Day" onclick="loadChapter('1.1')">
+                    <span style="font-size: 0.8rem; font-weight: bold;">1.1</span>
+                </button>
+                <button class="nav-item" data-tooltip="1.2 On Saying Please" onclick="loadChapter('1.2')">
+                    <span style="font-size: 0.8rem; font-weight: bold;">1.2</span>
+                </button>
+                <button class="nav-item" data-tooltip="1.3 Cop and Anthem" onclick="loadChapter('1.3')">
+                    <span style="font-size: 0.8rem; font-weight: bold;">1.3</span>
+                </button>
+                <button class="nav-item" data-tooltip="1.4 Big Data Insights" onclick="loadChapter('1.4')">
+                    <span style="font-size: 0.8rem; font-weight: bold;">1.4</span>
+                </button>
+                <button class="nav-item" data-tooltip="1.8 Voyaging Excellence" onclick="loadChapter('1.8')">
+                    <span style="font-size: 0.8rem; font-weight: bold;">1.8</span>
+                </button>
+            </div>
+
+            <!-- Bottom Icons -->
+            <div class="sidebar-bottom">
+                <button class="nav-item" data-tooltip="Fullscreen Reels" onclick="openFullscreenReels()">
+                    <i class="fas fa-expand"></i>
+                </button>
+                <button class="nav-item" data-tooltip="Study Progress">
+                    <i class="fas fa-chart-line"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Fullscreen Reels Viewer -->
+    <div class="fullscreen-reels" id="fullscreen-reels">
+        <div class="fullscreen-header">
+            <button class="fullscreen-back-btn" onclick="closeFullscreenReels()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="fullscreen-info" id="fullscreen-info">
+                Swipe up/down or use arrow keys to navigate
+            </div>
+        </div>
+        
+        <div class="fullscreen-reels-container" id="fullscreen-reels-container">
+            <!-- Fullscreen reels will be loaded here -->
+        </div>
+        
+        <div class="swipe-indicators">
+            <div class="swipe-indicator">
+                <i class="fas fa-chevron-up"></i>
+                <span>Previous</span>
+            </div>
+            <div class="swipe-indicator">
+                <i class="fas fa-chevron-down"></i>
+                <span>Next</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentLesson = null;
+        let lessonData = {};
+        let quizScore = 0;
+        let totalQuestions = 0;
+        let completedSections = new Set();
+        let currentReelIndex = 0;
+        let reelsData = [];
+        let autoPlayInterval = null;
+        let learnedReels = new Set();
+        let fullscreenReelsData = [];
+        let fullscreenCurrentIndex = 0;
+        let touchStartY = 0;
+        let touchEndY = 0;
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadLesson();
+            initializeEventListeners();
+        });
+
+        // Load lesson data
+        function loadLesson() {
+            const storedLesson = localStorage.getItem('selectedLesson');
+            if (storedLesson) {
+                currentLesson = JSON.parse(storedLesson);
+                document.getElementById('lesson-title').textContent = currentLesson.title;
+                loadLessonContent();
+                updateSidebarActive();
+            } else {
+                // Default lesson if none selected
+                currentLesson = { number: '1.1', title: 'An Astrologer\'s Day' };
+                document.getElementById('lesson-title').textContent = currentLesson.title;
+                loadLessonContent();
+                updateSidebarActive();
+            }
+        }
+
+        // Update sidebar active state
+        function updateSidebarActive() {
+            const navItems = document.querySelectorAll('.sidebar .nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            const chapterButtons = document.querySelectorAll('[onclick^="loadChapter"]');
+            chapterButtons.forEach(button => {
+                const chapterNumber = button.getAttribute('onclick').match(/loadChapter\('([^']+)'\)/)[1];
+                if (chapterNumber === currentLesson.number) {
+                    button.classList.add('active');
+                }
+            });
+        }
+
+        // Load different chapters
+        function loadChapter(chapterNumber) {
+            const chapterTitles = {
+                '1.1': 'An Astrologer\'s Day',
+                '1.2': 'On Saying... Please',
+                '1.3': 'The Cop and the Anthem',
+                '1.4': 'Big Data-Big Insights',
+                '1.8': 'Voyaging towards Excellence'
+            };
+
+            currentLesson = {
+                number: chapterNumber,
+                title: chapterTitles[chapterNumber]
+            };
+
+            // Update UI
+            document.getElementById('lesson-title').textContent = currentLesson.title;
+            
+            // Reset progress for new chapter
+            completedSections.clear();
+            learnedReels.clear();
+            currentReelIndex = 0;
+            quizScore = 0;
+
+            // Load new content
+            loadLessonContent();
+            updateSidebarActive();
+            
+            // Show story tab by default
+            showTab('story');
+            
+            // Update progress display
+            updateProgress();
+            
+            showMessage(`📚 Loaded: ${currentLesson.title}`);
+            
+            // Store current lesson
+            localStorage.setItem('selectedLesson', JSON.stringify(currentLesson));
+        }
+
+        // Load comprehensive lesson content
+        function loadLessonContent() {
+            // This would normally fetch from a database or API
+            // For now, we'll use predefined content based on lesson number
+            lessonData = getLessonData(currentLesson.number);
+            
+            // Load all sections
+            loadStoryContent();
+            loadSummaryContent();
+            loadKeyPointsContent();
+            loadFlashcardsContent();
+            loadMCQContent();
+            loadTimelineContent();
+            loadConceptMapContent();
+            loadLiteraryDevicesContent();
+            loadReelsContent();
+        }
+
+        // Get lesson data (this would normally come from a database)
+        function getLessonData(lessonNumber) {
+            const lessons = {
+                '1.1': {
+                    title: "An Astrologer's Day",
+                    author: "R.K. Narayan",
+                    story: [
+                        "Punctually at midday he opened his bag and spread out his professional equipment, which consisted of a dozen cowrie shells, a square piece of cloth with obscure mystic charts on it, a notebook, and a bundle of palmyra writing.",
+                        "It was a remarkable place in many ways: a surging crowd was always moving up and down this narrow road from morning till night. A continuous stream of pilgrims flowed to the temple, shoppers went about their business, and pleasure-seekers moved in groups.",
+                        "The astrologer transacted his business by the light of a flare which crackled and smoked up above the groundnut heap nearby. Half the enchantment of the place was due to the fact that it did not have the benefit of municipal lighting.",
+                        "The place was lit up by shop lights. One or two had hissing gaslights, some had naked flares stuck on poles, some were lit up by old cycle lamps, and one or two, like the astrologer's, managed without lights of their own.",
+                        "It was a bewildering crisscross of light rays and moving shadows. This suited the astrologer very well, for the simple reason that he had not in the least intended to be an astrologer. He had drifted into the profession quite accidentally."
+                    ],
+                    summary: "The story revolves around a street astrologer who practices his trade not out of genuine belief but out of necessity. Through a chance encounter with a former enemy, the story explores themes of fate, deception, and redemption. The astrologer's quick wit and understanding of human nature help him navigate a dangerous situation and ultimately find peace.",
+                    keyPoints: [
+                        {
+                            title: "Character Analysis",
+                            points: [
+                                "The astrologer is a shrewd observer of human nature",
+                                "He uses psychology rather than genuine astrological knowledge",
+                                "Shows resourcefulness and quick thinking under pressure",
+                                "Represents the common man struggling to survive"
+                            ]
+                        },
+                        {
+                            title: "Themes",
+                            points: [
+                                "Fate vs. Free Will - How much control do we have over our destiny?",
+                                "Deception and Truth - The thin line between helpful lies and harmful truths",
+                                "Survival and Resourcefulness - Making the best of difficult circumstances",
+                                "Redemption - Finding peace through confession and resolution"
+                            ]
+                        },
+                        {
+                            title: "Setting Significance",
+                            points: [
+                                "The marketplace represents the chaos and complexity of life",
+                                "Dim lighting symbolizes the unclear nature of the future",
+                                "The crowd provides anonymity and opportunity",
+                                "Urban setting reflects modern life's challenges"
+                            ]
+                        }
+                    ],
+                    flashcards: [
+                        { front: "What is the astrologer's main tool for reading fortunes?", back: "Cowrie shells and palmyra writing, along with his understanding of human psychology" },
+                        { front: "Why does the astrologer prefer dim lighting?", back: "It hides his identity and adds mystery to his predictions, helping his deception" },
+                        { front: "What does Guru Nayak seek from the astrologer?", back: "Information about the man who tried to kill him years ago" },
+                        { front: "How does the astrologer recognize Guru Nayak?", back: "From the scar on his chest, which he himself had inflicted years earlier" },
+                        { front: "What lie does the astrologer tell Guru Nayak?", back: "That his attacker died months ago, crushed by a lorry" },
+                        { front: "What does the astrologer's wife wonder about?", back: "Why he seems so relieved and mentions that a great load has been lifted from him" },
+                        { front: "What profession did the astrologer originally pursue?", back: "He was likely a farmer who left his village after the incident with Guru Nayak" },
+                        { front: "What does the marketplace symbolize in the story?", back: "The complexity and unpredictability of life, where fate and chance intersect" }
+                    ],
+                    mcq: [
+                        {
+                            question: "What time does the astrologer usually start his business?",
+                            options: ["Dawn", "Midday", "Evening", "Midnight"],
+                            correct: 1,
+                            explanation: "The story clearly states that 'Punctually at midday he opened his bag and spread out his professional equipment.'"
+                        },
+                        {
+                            question: "What provides light for the astrologer's work?",
+                            options: ["Street lamps", "A flare from a groundnut vendor", "Moonlight", "Candles"],
+                            correct: 1,
+                            explanation: "The astrologer works by the light of a flare which crackles and smokes above the groundnut heap nearby."
+                        },
+                        {
+                            question: "How did the astrologer become an astrologer?",
+                            options: ["He studied astrology in college", "He inherited the profession", "He drifted into it accidentally", "He had a calling from God"],
+                            correct: 2,
+                            explanation: "The text states that 'he had not in the least intended to be an astrologer. He had drifted into the profession quite accidentally.'"
+                        },
+                        {
+                            question: "What is the main theme of the story?",
+                            options: ["Love conquers all", "Honesty is the best policy", "Fate and redemption", "Money is the root of evil"],
+                            correct: 2,
+                            explanation: "The story explores themes of fate, deception, and ultimately redemption through the astrologer's encounter with his past."
+                        },
+                        {
+                            question: "What does Guru Nayak want to know?",
+                            options: ["His future wife", "His business prospects", "About his attacker", "His lucky numbers"],
+                            correct: 2,
+                            explanation: "Guru Nayak seeks information about the man who tried to kill him years ago, wanting to know if that person is still alive."
+                        }
+                    ],
+                    timeline: [
+                        { event: "Astrologer sets up his stall", description: "Every day at midday, he spreads his equipment in the marketplace" },
+                        { event: "Guru Nayak approaches", description: "A stranger challenges the astrologer to prove his abilities" },
+                        { event: "Recognition dawns", description: "The astrologer realizes this is the man he once tried to kill" },
+                        { event: "The reading begins", description: "Using his knowledge of the past, the astrologer gives accurate 'predictions'" },
+                        { event: "The revelation", description: "The astrologer tells Guru Nayak that his attacker is dead" },
+                        { event: "Payment and departure", description: "Guru Nayak pays and leaves, satisfied with the information" },
+                        { event: "Return home", description: "The astrologer goes home, finally free from his burden of guilt" },
+                        { event: "Confession to wife", description: "He hints to his wife about being relieved of a great load" }
+                    ],
+                    conceptMap: {
+                        central: "An Astrologer's Day",
+                        nodes: [
+                            { text: "Street Astrologer\n(Protagonist)", x: 200, y: 100 },
+                            { text: "Guru Nayak\n(Antagonist)", x: 600, y: 100 },
+                            { text: "Marketplace\n(Setting)", x: 200, y: 300 },
+                            { text: "Past Incident\n(Backstory)", x: 600, y: 300 },
+                            { text: "Deception vs Truth\n(Theme)", x: 100, y: 200 },
+                            { text: "Redemption\n(Resolution)", x: 700, y: 200 },
+                            { text: "Fate & Chance\n(Central Concept)", x: 400, y: 400 }
+                        ]
+                    },
+                    literaryDevices: [
+                        {
+                            name: "Irony",
+                            definition: "The contrast between appearance and reality, or between expectation and outcome.",
+                            example: "The astrologer, who doesn't believe in astrology, gives the most accurate 'prediction' of his career by using his knowledge of past events."
+                        },
+                        {
+                            name: "Symbolism",
+                            definition: "Using objects or settings to represent deeper meanings or themes.",
+                            example: "The dim lighting of the marketplace symbolizes the unclear nature of truth and the future, while also helping the astrologer hide his identity."
+                        },
+                        {
+                            name: "Foreshadowing",
+                            definition: "Hints or clues about what will happen later in the story.",
+                            example: "The description of the astrologer's equipment and his accidental entry into the profession hints at his lack of genuine mystical powers."
+                        },
+                        {
+                            name: "Characterization",
+                            definition: "The method by which an author reveals character traits.",
+                            example: "The astrologer's character is revealed through his actions, thoughts, and the way he handles the encounter with Guru Nayak."
+                        }
+                    ],
+                    reels: [
+                        { type: "Opening Scene", content: "The astrologer spreads his PROFESSIONAL EQUIPMENT at midday: cowrie shells, mystic charts, notebook, and palmyra writing", note: "Visual imagery sets the mysterious atmosphere" },
+                        { type: "Setting Details", content: "A SURGING CROWD flows constantly - pilgrims to temple, shoppers, pleasure-seekers moving in groups on this narrow road", note: "Bustling marketplace represents life's chaos" },
+                        { type: "Lighting Symbolism", content: "CRISSCROSS of light rays and moving shadows from flares, gaslights, cycle lamps creates bewildering patterns", note: "Light/shadow symbolizes truth/deception theme" },
+                        { type: "Character Irony", content: "He had NOT INTENDED to be an astrologer - drifted into profession ACCIDENTALLY after fleeing his village", note: "Life circumstances shape our destinies" },
+                        { type: "Psychology Technique", content: "Uses SHREWD OBSERVATION of human nature + understanding psychology rather than genuine astrological knowledge", note: "Intelligence as survival tool" },
+                        { type: "The Encounter", content: "GURU NAYAK challenges him: 'If you are able to tell me something worth hearing, I'll pay you properly'", note: "Fate brings the past to confront him" },
+                        { type: "Recognition Shock", content: "Astrologer recognizes the SCAR on Guru Nayak's chest - the very scar HE himself had inflicted years ago!", note: "Past crimes return unexpectedly" },
+                        { type: "Quick Thinking", content: "Despite inner turmoil, he maintains composure and begins the 'reading' using his REAL KNOWLEDGE of Guru Nayak's past", note: "Survival requires mental strength" },
+                        { type: "The Lie", content: "'Your attacker DIED four months ago - crushed under a lorry' - the astrologer fabricates to give Guru Nayak closure", note: "Sometimes lies serve compassionate purposes" },
+                        { type: "Payment Twist", content: "Guru Nayak pays him HANDSOMELY and leaves satisfied, finally at peace about his attacker's fate", note: "Both characters find what they need" },
+                        { type: "Journey Home", content: "Astrologer walks home with unusual RELIEF - 'A great load has been lifted from me today'", note: "Confession and resolution bring peace" },
+                        { type: "Wife's Curiosity", content: "His wife wonders why he seems so RELIEVED and mentions the 'great load' being lifted", note: "Psychological burden finally released" },
+                        { type: "Literary Technique", content: "R.K. NARAYAN uses DRAMATIC IRONY - readers know more than Guru Nayak about the astrologer's true identity", note: "Narrative technique creates tension" },
+                        { type: "Theme: Redemption", content: "The astrologer finds REDEMPTION not through confession but through helping his victim find peace", note: "Moral complexity in human actions" },
+                        { type: "Social Commentary", content: "Street astrology represents how people SURVIVE by adapting to circumstances in urban India", note: "Economic necessity drives behavior" },
+                        { type: "Character Arc", content: "From GUILTY FUGITIVE living in fear → to FREE MAN who has faced his past and found resolution", note: "Complete character transformation" },
+                        { type: "Narrative Style", content: "THIRD-PERSON OMNISCIENT narrator reveals astrologer's thoughts while maintaining mystery", note: "Masterful storytelling technique" },
+                        { type: "Cultural Context", content: "Set in 1940s INDIAN MARKETPLACE where astrology, superstition, and survival intersect", note: "Historical and social authenticity" },
+                        { type: "Moral Question", content: "Was the astrologer's LIE justified if it brought peace to both victim and perpetrator?", note: "Ethics aren't always black and white" },
+                        { type: "Ending Significance", content: "The astrologer's FINAL PEACE suggests that facing consequences (even indirectly) leads to liberation", note: "Psychological resolution completes the journey" }
+                    ]
+                },
+                '1.2': {
+                    title: "On Saying... Please",
+                    author: "A.G. Gardiner",
+                    story: [
+                        "The other day I was witness to a very instructive incident on a Clapham omnibus. There was a man seated opposite me who wore a blue tie. I had noticed the tie because it was of an unusual pattern. Now, it happened that a young woman got on and took the seat next to this man.",
+                        "She had obviously been shopping, as she carried several parcels. In sitting down, she accidentally knocked against the man's elbow. It was the slightest touch, really nothing at all. But what followed was remarkable.",
+                        "The man with the blue tie turned upon her with a most disagreeable expression and said something very rude about people who couldn't look where they were going. The young woman colored and said, 'I beg your pardon,' in a very nice way.",
+                        "But this only seemed to make the man angrier. He went on talking in a loud, offensive manner about people who had no manners. The girl looked ready to cry, and the whole omnibus was made uncomfortable by his behavior.",
+                        "Now, what struck me about this incident was not the rudeness of the man—we see that every day—but the fact that a simple 'Please' might have changed the whole situation. If the man had said, 'Please be more careful,' instead of being rude, what a difference it would have made!"
+                    ],
+                    summary: "A.G. Gardiner's essay explores the importance of common courtesy, particularly the word 'please,' in everyday social interactions. Through a real-life incident on a bus, he demonstrates how rudeness can poison social atmosphere while politeness can transform difficult situations. The essay argues that courtesy is not just about individual behavior but about creating a harmonious society.",
+                    keyPoints: [
+                        {
+                            title: "Main Argument",
+                            points: [
+                                "Simple courtesy words like 'please' have transformative power",
+                                "Rudeness creates a negative atmosphere that affects everyone",
+                                "Good manners are essential for social harmony",
+                                "Politeness costs nothing but yields great benefits"
+                            ]
+                        },
+                        {
+                            title: "Social Impact",
+                            points: [
+                                "Individual rudeness affects the entire community",
+                                "Courtesy creates a positive environment for all",
+                                "Manners reflect one's character and upbringing",
+                                "Society functions better when people are polite"
+                            ]
+                        }
+                    ],
+                    flashcards: [
+                        { front: "What is the main theme of 'On Saying... Please'?", back: "The importance of courtesy and good manners in social interactions" },
+                        { front: "What incident does the author witness?", back: "A rude man berating a young woman on a bus for accidentally bumping into him" },
+                        { front: "How could the situation have been different?", back: "If the man had said 'Please be more careful' instead of being rude" },
+                        { front: "What does the author say about rudeness?", back: "It creates a negative atmosphere that affects everyone around" }
+                    ],
+                    mcq: [
+                        {
+                            question: "Where does the incident in the essay take place?",
+                            options: ["On a train", "On a Clapham omnibus", "In a shop", "At a restaurant"],
+                            correct: 1,
+                            explanation: "The author specifically mentions witnessing the incident on a Clapham omnibus."
+                        },
+                        {
+                            question: "What caused the conflict in the bus?",
+                            options: ["A loud conversation", "An accidental bump", "A seat dispute", "A payment issue"],
+                            correct: 1,
+                            explanation: "The young woman accidentally knocked against the man's elbow while sitting down."
+                        }
+                    ],
+                    timeline: [
+                        { event: "Author boards omnibus", description: "Notices a man with an unusual blue tie" },
+                        { event: "Young woman boards", description: "She sits next to the man with several shopping parcels" },
+                        { event: "Accidental contact", description: "She accidentally bumps the man's elbow while sitting" },
+                        { event: "Rude reaction", description: "The man responds with harsh, offensive language" },
+                        { event: "Polite apology", description: "The woman says 'I beg your pardon' nicely" },
+                        { event: "Continued rudeness", description: "The man becomes even angrier and continues being offensive" },
+                        { event: "Uncomfortable atmosphere", description: "The entire bus becomes tense due to his behavior" },
+                        { event: "Author's reflection", description: "Contemplates how 'please' could have transformed the situation" }
+                    ],
+                    conceptMap: {
+                        central: "On Saying... Please",
+                        nodes: [
+                            { text: "Courtesy\n(Central Theme)", x: 200, y: 100 },
+                            { text: "Social Harmony\n(Goal)", x: 600, y: 100 },
+                            { text: "Bus Incident\n(Example)", x: 200, y: 300 },
+                            { text: "Rudeness\n(Problem)", x: 600, y: 300 },
+                            { text: "Individual Impact\n(Personal)", x: 100, y: 200 },
+                            { text: "Community Effect\n(Social)", x: 700, y: 200 }
+                        ]
+                    },
+                    literaryDevices: [
+                        {
+                            name: "Anecdote",
+                            definition: "A short, real-life incident used to illustrate a point.",
+                            example: "The bus incident serves as a concrete example to support the author's argument about courtesy."
+                        },
+                        {
+                            name: "Contrast",
+                            definition: "Comparing two different situations to highlight differences.",
+                            example: "The author contrasts what actually happened with what could have happened if the man had been polite."
+                        }
+                    ],
+                    reels: [
+                        { type: "Main Theme", content: "The POWER of simple courtesy words like 'PLEASE'", note: "Small words, big impact" },
+                        { type: "Setting", content: "A Clapham omnibus (bus) in London", note: "Public transport as social microcosm" },
+                        { type: "Incident", content: "A young woman accidentally bumps a man's elbow while sitting", note: "Minor accident, major reaction" },
+                        { type: "Character", content: "The rude man with the unusual BLUE TIE", note: "Memorable detail that catches attention" },
+                        { type: "Reaction", content: "The man responds with harsh, offensive language instead of understanding", note: "Rudeness escalates situations" },
+                        { type: "Contrast", content: "The woman's polite apology vs. the man's continued rudeness", note: "Good manners vs. bad behavior" },
+                        { type: "Author's Point", content: "A simple 'Please be more careful' could have changed everything", note: "The transformative power of politeness" },
+                        { type: "Social Impact", content: "His rudeness made the ENTIRE BUS uncomfortable", note: "Individual behavior affects community" },
+                        { type: "Essay Type", content: "PERSUASIVE ESSAY arguing for better manners in society", note: "Genre and purpose" },
+                        { type: "Writing Style", content: "Personal anecdote used to support a larger argument", note: "Narrative technique in essays" },
+                        { type: "Key Message", content: "Courtesy costs NOTHING but yields great benefits", note: "Economic metaphor for social behavior" },
+                        { type: "Author", content: "A.G. GARDINER - British essayist known for social commentary", note: "Background context" },
+                        { type: "Vocabulary", content: "OFFENSIVE - causing displeasure or resentment", note: "Key descriptive word" },
+                        { type: "Social Theme", content: "MANNERS reflect one's character and upbringing", note: "Personal behavior as social indicator" },
+                        { type: "Lesson", content: "Good manners create positive environments for everyone", note: "Collective benefit of individual politeness" },
+                        { type: "Real-World", content: "This happens every day in public spaces worldwide", note: "Universal human experience" },
+                        { type: "Psychology", content: "Rudeness creates negative emotions that spread to others", note: "Emotional contagion" },
+                        { type: "Solution", content: "Practice courtesy in daily interactions", note: "Practical application" },
+                        { type: "Irony", content: "A small word like 'please' has enormous social power", note: "Size vs. impact paradox" },
+                        { type: "Call to Action", content: "Be the change you want to see in social interactions", note: "Personal responsibility" }
+                    ]
+                },
+                '1.3': {
+                    title: "The Cop and the Anthem",
+                    author: "O. Henry",
+                    story: [
+                        "On his bench in Madison Square Soapy moved uneasily. When wild geese honk high of nights, and when women without sealskin coats grow kind to their husbands, and when Soapy moves uneasily on his bench in the park, you may know that winter is near.",
+                        "A dead leaf fell in Soapy's lap. That was Jack Frost's card. Jack Frost had come unseasonably early that year. Soapy was conscious that the fellowships of the park benches must break up before the weather grew too inclement.",
+                        "Soapy's ambitions were modest. He was not thinking of sailing away in a private yacht to the Mediterranean. Nor was he planning to be driven in a motor-car to Palm Beach. His desires were more humble. His winter ambition was to get to the Island.",
+                        "The Island meant Blackwell's Island, where the city's jail was located. To Soapy, the Island was a refuge, a place of shelter for the winter months. There he would receive three meals a day and a place to sleep, without charge.",
+                        "But to get to the Island, Soapy had to commit a crime. This was not as easy as it seemed. Soapy had tried many times before, but each attempt had failed in an unexpected way."
+                    ],
+                    summary: "O. Henry's humorous short story follows Soapy, a homeless man who desperately tries to get arrested so he can spend the winter in jail. Through a series of failed attempts at committing petty crimes, the story explores themes of poverty, social justice, and irony. The twist ending reveals that when Soapy finally decides to reform his life, he gets arrested for the one thing he didn't do.",
+                    keyPoints: [
+                        {
+                            title: "Character Analysis",
+                            points: [
+                                "Soapy represents the urban poor struggling for basic survival",
+                                "He's intelligent but trapped by circumstances",
+                                "Shows resourcefulness despite being homeless",
+                                "Experiences a moment of redemption near the end"
+                            ]
+                        },
+                        {
+                            title: "Social Commentary",
+                            points: [
+                                "Criticizes society's treatment of the homeless",
+                                "Shows how the justice system can be arbitrary",
+                                "Highlights the irony of crime as a means to shelter",
+                                "Comments on economic inequality in urban settings"
+                            ]
+                        }
+                    ],
+                    flashcards: [
+                        { front: "What is Soapy's winter ambition?", back: "To get to Blackwell's Island (jail) for shelter, food, and warmth during winter" },
+                        { front: "What is 'the Island' in the story?", back: "Blackwell's Island, where the city jail was located" },
+                        { front: "Why does Soapy want to get arrested?", back: "To have a warm place to sleep and three meals a day during the harsh winter" },
+                        { front: "What literary device is prominently used in this story?", back: "Situational irony - Soapy fails when he tries to get arrested but succeeds when he doesn't want to" }
+                    ],
+                    mcq: [
+                        {
+                            question: "What season is approaching in the story?",
+                            options: ["Spring", "Summer", "Winter", "Autumn"],
+                            correct: 2,
+                            explanation: "The story mentions that when Soapy moves uneasily on his bench, 'you may know that winter is near.'"
+                        },
+                        {
+                            question: "What does 'the Island' refer to?",
+                            options: ["A vacation spot", "Blackwell's Island jail", "Manhattan Island", "A restaurant"],
+                            correct: 1,
+                            explanation: "The Island meant Blackwell's Island, where the city's jail was located."
+                        }
+                    ],
+                    timeline: [
+                        { event: "Winter approaches", description: "Soapy realizes he needs shelter for the coming cold season" },
+                        { event: "Planning begins", description: "Soapy decides his goal is to get to Blackwell's Island jail" },
+                        { event: "First attempt", description: "Tries to get arrested by various petty crimes" },
+                        { event: "Repeated failures", description: "Each criminal attempt fails in unexpected ways" },
+                        { event: "Growing desperation", description: "Soapy becomes more desperate as winter approaches" },
+                        { event: "Moment of inspiration", description: "Hears church anthem and decides to reform his life" },
+                        { event: "Ironic arrest", description: "Gets arrested for loitering just when he decides to change" }
+                    ],
+                    conceptMap: {
+                        central: "The Cop and the Anthem",
+                        nodes: [
+                            { text: "Soapy\n(Protagonist)", x: 200, y: 100 },
+                            { text: "Winter Survival\n(Goal)", x: 600, y: 100 },
+                            { text: "Blackwell's Island\n(Destination)", x: 200, y: 300 },
+                            { text: "Failed Attempts\n(Plot Device)", x: 600, y: 300 },
+                            { text: "Social Commentary\n(Theme)", x: 100, y: 200 },
+                            { text: "Irony\n(Literary Device)", x: 700, y: 200 }
+                        ]
+                    },
+                    literaryDevices: [
+                        {
+                            name: "Situational Irony",
+                            definition: "When the outcome is the opposite of what is expected.",
+                            example: "Soapy gets arrested when he decides to reform, not when he's trying to commit crimes."
+                        },
+                        {
+                            name: "Humor",
+                            definition: "O. Henry uses humor to address serious social issues.",
+                            example: "The absurd situations Soapy encounters while trying to get arrested are both funny and sad."
+                        }
+                    ],
+                    reels: [
+                        { type: "Opening Scene", content: "SOAPY on Madison Square bench as 'wild geese honk high' - signals winter's approach and need for shelter", note: "Atmospheric opening sets seasonal urgency" },
+                        { type: "Jack Frost's Card", content: "A DEAD LEAF falls in Soapy's lap - nature's warning that winter has arrived unseasonably early", note: "Symbolism of impending hardship" },
+                        { type: "The Island Dream", content: "BLACKWELL'S ISLAND jail = winter paradise with 'three meals a day and a place to sleep, without charge'", note: "Ironic reversal of freedom vs. imprisonment" },
+                        { type: "Modest Ambitions", content: "Not Mediterranean yacht or Palm Beach motor-car - just basic SURVIVAL needs through winter months", note: "Contrast between rich and poor aspirations" },
+                        { type: "Criminal Strategy", content: "Must commit a CRIME to get arrested - but this proves harder than expected for our protagonist", note: "Irony of failed criminal attempts" },
+                        { type: "Restaurant Rejection", content: "Fancy restaurant won't serve him - thrown out before he can eat and refuse to pay", note: "Class discrimination prevents his plan" },
+                        { type: "Stone Throwing Failure", content: "Breaks shop window but COP ignores him - assumes no homeless person could afford to break glass", note: "Stereotyping works against him" },
+                        { type: "Street Performance", content: "Acts drunk and disorderly but police think he's a YALE LAD having fun - class assumptions protect him", note: "Social status shields from arrest" },
+                        { type: "Harassment Backfire", content: "Bothers young woman who turns out to be a STREETWALKER - she's interested instead of offended", note: "Misjudgment leads to unexpected outcome" },
+                        { type: "Cigar Theft Immunity", content: "Steals cigars but owner and cop both ignore him - perhaps they understand his desperation", note: "Unexpected human compassion" },
+                        { type: "Church Anthem Moment", content: "BEAUTIFUL MUSIC stirs Soapy's soul - sudden realization that he could reform his life and find legitimate work", note: "Spiritual awakening and redemption" },
+                        { type: "New Resolve", content: "Decides to become RESPECTABLE - will find job, work hard, be somebody important in the world", note: "Character transformation and hope" },
+                        { type: "Cruel Twist", content: "Arrested for LOITERING the moment he decides to change - irony that he gets what he wanted when he no longer wants it", note: "O. Henry's signature surprise ending" },
+                        { type: "Social Commentary", content: "Society punishes the poor for existing - easier to arrest reformed man than help struggling criminal", note: "Critique of justice system bias" },
+                        { type: "Urban Survival", content: "New York City as harsh environment where BASIC NEEDS become impossible to meet legally", note: "Systemic poverty in urban America" },
+                        { type: "Class Warfare", content: "Upper class assumptions protect him from arrest while lower class reality dooms him", note: "How social prejudice affects justice" },
+                        { type: "Situational Irony Master", content: "O. HENRY - famous for stories where outcomes contradict expectations in meaningful ways", note: "Author's signature literary technique" },
+                        { type: "Winter as Metaphor", content: "COLD SEASON represents life's hardships that force desperate choices for survival", note: "Seasonal symbolism for human struggle" },
+                        { type: "Dignity vs Survival", content: "How far would YOU go to avoid freezing and starving on the streets?", note: "Ethical question for readers to consider" },
+                        { type: "Timeless Relevance", content: "Homelessness and social inequality remain URGENT ISSUES in modern urban society", note: "Story's continued social significance" }
+                    ]
+                },
+                '1.4': {
+                    title: "Big Data-Big Insights",
+                    author: "Tech Authors",
+                    story: [
+                        "In today's digital age, we generate data at an unprecedented rate. Every click, every purchase, every social media post contributes to the massive pool of information known as 'Big Data.' This revolution in data generation and analysis is transforming how businesses operate, how governments make decisions, and how we understand the world around us.",
+                        "Big Data is characterized by what experts call the 'Three Vs': Volume, Velocity, and Variety. Volume refers to the sheer amount of data being created daily—measured in petabytes and exabytes. Velocity describes the speed at which data is generated and needs to be processed. Variety encompasses the different types of data: structured, semi-structured, and unstructured.",
+                        "The insights derived from Big Data analysis are revolutionizing industries. In healthcare, predictive analytics helps doctors diagnose diseases earlier. In retail, companies can predict consumer behavior and optimize their supply chains. In finance, algorithms detect fraudulent transactions in real-time.",
+                        "However, Big Data also presents challenges. Privacy concerns, data security, and the need for skilled data scientists are significant hurdles. The ethical implications of data collection and usage continue to be debated worldwide.",
+                        "As we move forward, the ability to harness Big Data effectively will determine competitive advantage in the business world and efficiency in governance. The future belongs to those who can turn data into actionable insights."
+                    ],
+                    summary: "This informational text explores the concept of Big Data and its transformative impact on modern society. It explains the characteristics of Big Data (Volume, Velocity, Variety), demonstrates its applications across various industries, and discusses both the opportunities and challenges it presents. The text emphasizes how data analysis is becoming crucial for business success and effective governance.",
+                    keyPoints: [
+                        {
+                            title: "Big Data Characteristics",
+                            points: [
+                                "Volume: Massive amounts of data (petabytes, exabytes)",
+                                "Velocity: High speed of data generation and processing",
+                                "Variety: Different types - structured, semi-structured, unstructured",
+                                "Generated by every digital interaction we make"
+                            ]
+                        },
+                        {
+                            title: "Applications and Benefits",
+                            points: [
+                                "Healthcare: Predictive analytics for early disease diagnosis",
+                                "Retail: Consumer behavior prediction and supply chain optimization",
+                                "Finance: Real-time fraud detection",
+                                "Transforms business operations and government decision-making"
+                            ]
+                        },
+                        {
+                            title: "Challenges and Concerns",
+                            points: [
+                                "Privacy and data security issues",
+                                "Need for skilled data scientists",
+                                "Ethical implications of data collection",
+                                "Ongoing global debates about data usage"
+                            ]
+                        }
+                    ],
+                    flashcards: [
+                        { front: "What are the 'Three Vs' of Big Data?", back: "Volume (amount), Velocity (speed), and Variety (different types of data)" },
+                        { front: "How is Big Data used in healthcare?", back: "Predictive analytics helps doctors diagnose diseases earlier" },
+                        { front: "What are the main challenges of Big Data?", back: "Privacy concerns, data security, need for skilled professionals, and ethical implications" },
+                        { front: "How does Big Data benefit retail businesses?", back: "Predicts consumer behavior and optimizes supply chains" }
+                    ],
+                    mcq: [
+                        {
+                            question: "Which of the following is NOT one of the 'Three Vs' of Big Data?",
+                            options: ["Volume", "Velocity", "Variety", "Visibility"],
+                            correct: 3,
+                            explanation: "The Three Vs of Big Data are Volume, Velocity, and Variety. Visibility is not one of them."
+                        },
+                        {
+                            question: "In which field does Big Data help with early disease diagnosis?",
+                            options: ["Retail", "Finance", "Healthcare", "Education"],
+                            correct: 2,
+                            explanation: "In healthcare, predictive analytics helps doctors diagnose diseases earlier."
+                        }
+                    ],
+                    timeline: [
+                        { event: "Digital age begins", description: "Massive data generation starts from digital interactions" },
+                        { event: "Big Data concept emerges", description: "Recognition of Volume, Velocity, and Variety characteristics" },
+                        { event: "Industry applications develop", description: "Healthcare, retail, and finance begin using Big Data" },
+                        { event: "Challenges identified", description: "Privacy, security, and ethical concerns arise" },
+                        { event: "Competitive advantage", description: "Data analysis becomes crucial for business success" },
+                        { event: "Future outlook", description: "Data-driven insights determine success in various fields" }
+                    ],
+                    conceptMap: {
+                        central: "Big Data Revolution",
+                        nodes: [
+                            { text: "Three Vs\n(Characteristics)", x: 200, y: 100 },
+                            { text: "Industry Applications\n(Benefits)", x: 600, y: 100 },
+                            { text: "Privacy Concerns\n(Challenges)", x: 200, y: 300 },
+                            { text: "Future Impact\n(Competitive Advantage)", x: 600, y: 300 },
+                            { text: "Data Scientists\n(Human Resources)", x: 100, y: 200 },
+                            { text: "Ethical Implications\n(Society)", x: 700, y: 200 }
+                        ]
+                    },
+                    literaryDevices: [
+                        {
+                            name: "Technical Exposition",
+                            definition: "Clear explanation of complex technical concepts for general readers.",
+                            example: "The text explains Big Data's 'Three Vs' in accessible language."
+                        },
+                        {
+                            name: "Examples and Applications",
+                            definition: "Using concrete examples to illustrate abstract concepts.",
+                            example: "Healthcare diagnosis, retail optimization, and fraud detection as Big Data applications."
+                        }
+                    ],
+                    reels: [
+                        { type: "Digital Revolution", content: "Every CLICK, PURCHASE, SOCIAL MEDIA POST contributes to massive data pool transforming business and governance", note: "Your daily actions create valuable data" },
+                        { type: "Three Vs Framework", content: "VOLUME (amount), VELOCITY (speed), VARIETY (types) - the trinity that defines Big Data characteristics", note: "Essential classification system" },
+                        { type: "Volume Scale", content: "PETABYTES and EXABYTES of data created daily - numbers so large they're hard to comprehend", note: "Scale beyond human imagination" },
+                        { type: "Velocity Revolution", content: "Data generated and processed at UNPRECEDENTED SPEED - real-time decision making becomes possible", note: "From batch to instant processing" },
+                        { type: "Variety Explosion", content: "STRUCTURED (databases), SEMI-STRUCTURED (XML), UNSTRUCTURED (text, images) - multiple data formats", note: "Complexity of modern data types" },
+                        { type: "Healthcare Transformation", content: "PREDICTIVE ANALYTICS help doctors diagnose diseases EARLIER - potentially saving millions of lives", note: "Data-driven medical breakthroughs" },
+                        { type: "Retail Intelligence", content: "Companies predict CONSUMER BEHAVIOR and optimize supply chains - knowing what you'll buy before you do", note: "Anticipating customer needs" },
+                        { type: "Financial Protection", content: "Algorithms detect FRAUDULENT TRANSACTIONS in real-time - protecting your money instantly", note: "AI guardians for your finances" },
+                        { type: "Privacy Paradox", content: "PRIVACY CONCERNS vs. CONVENIENCE - we share data for better services but worry about surveillance", note: "The modern digital dilemma" },
+                        { type: "Security Challenges", content: "DATA SECURITY becomes critical - protecting sensitive information from cyber attacks and breaches", note: "Digital fortresses for information" },
+                        { type: "Skills Crisis", content: "Desperate need for skilled DATA SCIENTISTS - high demand, limited supply of qualified professionals", note: "Career opportunity in data field" },
+                        { type: "Ethical Minefield", content: "Who owns your data? How should it be used? ETHICAL IMPLICATIONS debated worldwide", note: "Moral questions of digital age" },
+                        { type: "Business Darwinism", content: "Companies that harness Big Data effectively gain COMPETITIVE ADVANTAGE - adapt or become extinct", note: "Survival of the data-fittest" },
+                        { type: "Government Revolution", content: "Data-driven decision making improves GOVERNANCE EFFICIENCY - better public policies through analytics", note: "Smarter government through data" },
+                        { type: "Future Ownership", content: "Success belongs to those who turn RAW DATA into ACTIONABLE INSIGHTS - the new currency of power", note: "Intelligence as competitive advantage" },
+                        { type: "Digital Footprints", content: "Every online action leaves DIGITAL TRACES - your data trail reveals patterns about your behavior", note: "You can't hide in the digital age" },
+                        { type: "Machine Learning Fuel", content: "Big Data feeds ARTIFICIAL INTELLIGENCE - more data means smarter AI systems", note: "Data as fuel for AI evolution" },
+                        { type: "Real-time World", content: "INSTANT ANALYSIS of streaming data enables split-second decisions in finance, security, and operations", note: "Speed of light business decisions" },
+                        { type: "Visualization Power", content: "Complex data made UNDERSTANDABLE through charts, graphs, and interactive dashboards", note: "Making invisible patterns visible" },
+                        { type: "Innovation Engine", content: "Big Data drives TECHNOLOGICAL ADVANCEMENT - foundation of smart cities, IoT, and digital transformation", note: "Building blocks of future society" }
+                    ]
+                },
+                '1.8': {
+                    title: "Voyaging towards Excellence",
+                    author: "Motivational",
+                    story: [
+                        "Excellence is not a destination but a journey—a continuous voyage of self-discovery, growth, and improvement. In our fast-paced world, where instant gratification often takes precedence, the pursuit of excellence requires patience, dedication, and an unwavering commitment to personal and professional development.",
+                        "The path to excellence begins with a clear vision. Like a ship captain charting a course across vast oceans, we must first envision where we want to go. This vision serves as our North Star, guiding us through storms of doubt, waves of obstacles, and periods of calm when progress seems slow.",
+                        "Excellence demands continuous learning. The world is constantly evolving, and what was considered excellent yesterday may be merely adequate today. Successful individuals and organizations embrace lifelong learning, adapting to change, and seeking new knowledge and skills.",
+                        "Perseverance is the wind in our sails. Every voyage encounters rough waters—setbacks, failures, and moments when giving up seems easier than continuing. However, those who achieve excellence understand that these challenges are not roadblocks but stepping stones to greater heights.",
+                        "The voyage toward excellence is ultimately about becoming the best version of ourselves. It's about setting high standards, maintaining integrity, and inspiring others to embark on their own journeys of growth and self-improvement."
+                    ],
+                    summary: "This inspirational essay uses the metaphor of a sea voyage to describe the journey toward achieving excellence. It emphasizes that excellence is not a final destination but an ongoing process of growth, learning, and self-improvement. The text highlights key elements of this journey: having a clear vision, embracing continuous learning, developing perseverance, and inspiring others along the way.",
+                    keyPoints: [
+                        {
+                            title: "Excellence as a Journey",
+                            points: [
+                                "Excellence is a continuous process, not a destination",
+                                "Requires patience, dedication, and commitment",
+                                "Involves constant self-discovery and growth",
+                                "Contrasts with instant gratification culture"
+                            ]
+                        },
+                        {
+                            title: "Essential Elements",
+                            points: [
+                                "Clear vision acts as a guiding North Star",
+                                "Continuous learning and adaptation to change",
+                                "Perseverance through challenges and setbacks",
+                                "High standards and personal integrity"
+                            ]
+                        },
+                        {
+                            title: "Personal Growth",
+                            points: [
+                                "Becoming the best version of yourself",
+                                "Setting and maintaining high standards",
+                                "Inspiring others on their journeys",
+                                "Transforming obstacles into opportunities"
+                            ]
+                        }
+                    ],
+                    flashcards: [
+                        { front: "What metaphor is used to describe the pursuit of excellence?", back: "A sea voyage or journey across oceans" },
+                        { front: "What serves as our 'North Star' in the journey to excellence?", back: "A clear vision of where we want to go" },
+                        { front: "Why is continuous learning important for excellence?", back: "Because the world evolves constantly, and yesterday's excellence may be today's adequacy" },
+                        { front: "How should we view setbacks and failures?", back: "As stepping stones to greater heights, not roadblocks" }
+                    ],
+                    mcq: [
+                        {
+                            question: "According to the text, excellence is:",
+                            options: ["A final destination", "A continuous journey", "An inherited trait", "A temporary achievement"],
+                            correct: 1,
+                            explanation: "The text explicitly states that 'Excellence is not a destination but a journey.'"
+                        },
+                        {
+                            question: "What does the author compare to a 'North Star'?",
+                            options: ["Perseverance", "Learning", "Clear vision", "Challenges"],
+                            correct: 2,
+                            explanation: "The text states that 'This vision serves as our North Star, guiding us through storms of doubt.'"
+                        }
+                    ],
+                    timeline: [
+                        { event: "Vision setting", description: "Establishing a clear vision as your guiding North Star" },
+                        { event: "Journey begins", description: "Starting the voyage with patience and dedication" },
+                        { event: "Continuous learning", description: "Embracing lifelong learning and adaptation" },
+                        { event: "Facing challenges", description: "Encountering setbacks and obstacles along the way" },
+                        { event: "Perseverance", description: "Using challenges as stepping stones to growth" },
+                        { event: "Personal transformation", description: "Becoming the best version of yourself" },
+                        { event: "Inspiring others", description: "Helping others begin their own journeys to excellence" }
+                    ],
+                    conceptMap: {
+                        central: "Voyaging towards Excellence",
+                        nodes: [
+                            { text: "Clear Vision\n(North Star)", x: 200, y: 100 },
+                            { text: "Continuous Learning\n(Growth)", x: 600, y: 100 },
+                            { text: "Perseverance\n(Through Challenges)", x: 200, y: 300 },
+                            { text: "Personal Growth\n(Best Self)", x: 600, y: 300 },
+                            { text: "High Standards\n(Integrity)", x: 100, y: 200 },
+                            { text: "Inspiring Others\n(Leadership)", x: 700, y: 200 }
+                        ]
+                    },
+                    literaryDevices: [
+                        {
+                            name: "Extended Metaphor",
+                            definition: "A metaphor that extends throughout the entire text.",
+                            example: "The entire essay uses the metaphor of a sea voyage to describe the pursuit of excellence."
+                        },
+                        {
+                            name: "Motivational Language",
+                            definition: "Inspiring and uplifting language designed to motivate readers.",
+                            example: "Phrases like 'North Star,' 'wind in our sails,' and 'stepping stones' create an inspiring tone."
+                        }
+                    ],
+                    reels: [
+                        { type: "Journey Philosophy", content: "EXCELLENCE is not a destination but a CONTINUOUS VOYAGE of self-discovery, growth, and improvement", note: "Process over outcome mentality" },
+                        { type: "Modern Paradox", content: "In our INSTANT GRATIFICATION world, excellence requires patience, dedication, and unwavering commitment", note: "Countercultural approach to success" },
+                        { type: "Captain's Vision", content: "Like a SHIP CAPTAIN charting course across vast oceans - you must first envision where you want to go", note: "Leadership begins with vision" },
+                        { type: "North Star Guidance", content: "Your vision serves as NORTH STAR, guiding through storms of doubt, waves of obstacles, periods of calm", note: "Constant reference point for navigation" },
+                        { type: "Learning Evolution", content: "World constantly evolving - what was EXCELLENT YESTERDAY may be merely adequate today", note: "Continuous adaptation required" },
+                        { type: "Lifelong Learning", content: "Successful individuals embrace LIFELONG LEARNING, adapting to change, seeking new knowledge and skills", note: "Growth mindset essential" },
+                        { type: "Wind in Sails", content: "PERSEVERANCE is the wind in our sails - driving us forward when conditions become difficult", note: "Internal motivation powers progress" },
+                        { type: "Rough Waters Reality", content: "Every voyage encounters ROUGH WATERS - setbacks, failures, moments when giving up seems easier", note: "Challenges are inevitable part of journey" },
+                        { type: "Stepping Stones", content: "Those achieving excellence understand challenges are not roadblocks but STEPPING STONES to greater heights", note: "Reframing obstacles as opportunities" },
+                        { type: "Best Version Goal", content: "Ultimately about becoming the BEST VERSION OF OURSELVES - personal transformation through effort", note: "Self-actualization as primary objective" },
+                        { type: "High Standards", content: "Setting and maintaining HIGH STANDARDS - refusing to accept mediocrity in any area", note: "Quality benchmark for all actions" },
+                        { type: "Integrity Foundation", content: "Maintaining INTEGRITY throughout the journey - character matters more than achievements", note: "Ethical foundation for excellence" },
+                        { type: "Inspirational Leadership", content: "INSPIRING OTHERS to embark on their own journeys of growth and self-improvement", note: "Excellence multiplies through influence" },
+                        { type: "Adaptation Necessity", content: "Successful organizations ADAPT TO CHANGE while maintaining core values and vision", note: "Flexibility within principled framework" },
+                        { type: "Patience Virtue", content: "Excellence demands PATIENCE - understanding that meaningful growth takes time to develop", note: "Long-term perspective essential" },
+                        { type: "Storm Navigation", content: "Navigate through STORMS OF DOUBT - internal battles often harder than external challenges", note: "Mental resilience as key skill" },
+                        { type: "Self-Discovery Process", content: "Continuous journey of SELF-DISCOVERY - learning about your strengths, weaknesses, and potential", note: "Introspection drives improvement" },
+                        { type: "Holistic Development", content: "Excellence in both PERSONAL AND PROFESSIONAL life - integrated approach to growth", note: "Balanced development across all areas" },
+                        { type: "Commitment Power", content: "UNWAVERING COMMITMENT to development - consistency over intensity in daily actions", note: "Discipline creates extraordinary results" },
+                        { type: "Legacy Creation", content: "Your voyage toward excellence leaves a TRAIL FOR OTHERS TO FOLLOW - inspiring future generations", note: "Excellence creates ripple effect of inspiration" }
+                    ]
+                },
+                '1.2': {
+                    title: "On Saying... Please",
+                    author: "A.G. Gardiner",
+                    story: [
+                        "The other day I was witness to a very instructive incident on a Clapham omnibus. There was a man seated opposite me who wore a blue tie. I had noticed the tie because it was of an unusual pattern. Now, it happened that a young woman got on and took the seat next to this man.",
+                        "She had obviously been shopping, as she carried several parcels. In sitting down, she accidentally knocked against the man's elbow. It was the slightest touch, really nothing at all. But what followed was remarkable.",
+                        "The man with the blue tie turned upon her with a most disagreeable expression and said something very rude about people who couldn't look where they were going. The young woman colored and said, 'I beg your pardon,' in a very nice way.",
+                        "But this only seemed to make the man angrier. He went on talking in a loud, offensive manner about people who had no manners. The girl looked ready to cry, and the whole omnibus was made uncomfortable by his behavior.",
+                        "Now, what struck me about this incident was not the rudeness of the man—we see that every day—but the fact that a simple 'Please' might have changed the whole situation. If the man had said, 'Please be more careful,' instead of being rude, what a difference it would have made!"
+                    ],
+                    summary: "A.G. Gardiner's essay explores the importance of common courtesy, particularly the word 'please,' in everyday social interactions. Through a real-life incident on a bus, he demonstrates how rudeness can poison social atmosphere while politeness can transform difficult situations. The essay argues that courtesy is not just about individual behavior but about creating a harmonious society.",
+                    keyPoints: [
+                        {
+                            title: "Main Argument",
+                            points: [
+                                "Simple courtesy words like 'please' have transformative power",
+                                "Rudeness creates a negative atmosphere that affects everyone",
+                                "Good manners are essential for social harmony",
+                                "Politeness costs nothing but yields great benefits"
+                            ]
+                        },
+                        {
+                            title: "Social Impact",
+                            points: [
+                                "Individual rudeness affects the entire community",
+                                "Courtesy creates a positive environment for all",
+                                "Manners reflect one's character and upbringing",
+                                "Society functions better when people are polite"
+                            ]
+                        }
+                    ],
+                    flashcards: [
+                        { front: "What is the main theme of 'On Saying... Please'?", back: "The importance of courtesy and good manners in social interactions" },
+                        { front: "What incident does the author witness?", back: "A rude man berating a young woman on a bus for accidentally bumping into him" },
+                        { front: "How could the situation have been different?", back: "If the man had said 'Please be more careful' instead of being rude" },
+                        { front: "What does the author say about rudeness?", back: "It creates a negative atmosphere that affects everyone around" }
+                    ],
+                    mcq: [
+                        {
+                            question: "Where does the incident in the essay take place?",
+                            options: ["On a train", "On a Clapham omnibus", "In a shop", "At a restaurant"],
+                            correct: 1,
+                            explanation: "The author specifically mentions witnessing the incident on a Clapham omnibus."
+                        },
+                        {
+                            question: "What caused the conflict in the bus?",
+                            options: ["A loud conversation", "An accidental bump", "A seat dispute", "A payment issue"],
+                            correct: 1,
+                            explanation: "The young woman accidentally knocked against the man's elbow while sitting down."
+                        }
+                    ],
+                    timeline: [
+                        { event: "Author boards omnibus", description: "Notices a man with an unusual blue tie" },
+                        { event: "Young woman boards", description: "She sits next to the man with several shopping parcels" },
+                        { event: "Accidental contact", description: "She accidentally bumps the man's elbow while sitting" },
+                        { event: "Rude reaction", description: "The man responds with harsh, offensive language" },
+                        { event: "Polite apology", description: "The woman says 'I beg your pardon' nicely" },
+                        { event: "Continued rudeness", description: "The man becomes even angrier and continues being offensive" },
+                        { event: "Uncomfortable atmosphere", description: "The entire bus becomes tense due to his behavior" },
+                        { event: "Author's reflection", description: "Contemplates how 'please' could have transformed the situation" }
+                    ],
+                    conceptMap: {
+                        central: "On Saying... Please",
+                        nodes: [
+                            { text: "Courtesy\n(Central Theme)", x: 200, y: 100 },
+                            { text: "Social Harmony\n(Goal)", x: 600, y: 100 },
+                            { text: "Bus Incident\n(Example)", x: 200, y: 300 },
+                            { text: "Rudeness\n(Problem)", x: 600, y: 300 },
+                            { text: "Individual Impact\n(Personal)", x: 100, y: 200 },
+                            { text: "Community Effect\n(Social)", x: 700, y: 200 }
+                        ]
+                    },
+                    literaryDevices: [
+                        {
+                            name: "Anecdote",
+                            definition: "A short, real-life incident used to illustrate a point.",
+                            example: "The bus incident serves as a concrete example to support the author's argument about courtesy."
+                        },
+                        {
+                            name: "Contrast",
+                            definition: "Comparing two different situations to highlight differences.",
+                            example: "The author contrasts what actually happened with what could have happened if the man had been polite."
+                        }
+                    ],
+                    reels: [
+                        { type: "Essay Opening", content: "A.G. GARDINER witnessed an 'instructive incident' on a Clapham omnibus that changed his perspective on human behavior", note: "Personal experience as foundation for argument" },
+                        { type: "Character Detail", content: "Man with UNUSUAL BLUE TIE - specific visual detail that makes the character memorable and real", note: "Concrete details bring stories to life" },
+                        { type: "The Incident", content: "Young woman with SHOPPING PARCELS accidentally bumps man's elbow - 'slightest touch, really nothing at all'", note: "Minor accidents test our character" },
+                        { type: "Escalation", content: "Man's response: 'Something VERY RUDE about people who couldn't look where they were going' - disproportionate reaction", note: "How small triggers reveal true personality" },
+                        { type: "Grace Under Pressure", content: "Woman's response: 'I BEG YOUR PARDON' said in a very nice way - demonstrates proper courtesy despite being attacked", note: "True character shows under stress" },
+                        { type: "Toxic Behavior", content: "Man becomes ANGRIER after her polite apology - continues talking in 'loud, offensive manner about people with no manners'", note: "Some people feed on conflict and drama" },
+                        { type: "Ripple Effect", content: "Girl looked READY TO CRY + WHOLE OMNIBUS became uncomfortable - individual rudeness affects entire community", note: "Negative emotions are contagious" },
+                        { type: "Central Argument", content: "Simple 'PLEASE BE MORE CAREFUL' instead of rudeness would have transformed the entire situation completely", note: "Small words have transformational power" },
+                        { type: "Social Psychology", content: "Rudeness creates NEGATIVE ATMOSPHERE that spreads to innocent bystanders who did nothing wrong", note: "Emotional contagion in social spaces" },
+                        { type: "Cost-Benefit Analysis", content: "Courtesy costs ABSOLUTELY NOTHING but yields tremendous benefits for everyone involved in the interaction", note: "Economics of social behavior" },
+                        { type: "Character Reflection", content: "Our MANNERS are a direct reflection of our character, upbringing, and inner values", note: "Behavior reveals who we truly are" },
+                        { type: "Societal Function", content: "Society functions SMOOTHLY when people practice basic courtesy and consideration for others", note: "Politeness as social infrastructure" },
+                        { type: "Universal Experience", content: "This type of incident happens EVERY DAY in public spaces worldwide - making it universally relatable", note: "Timeless human behavior patterns" },
+                        { type: "Power Dynamics", content: "Rudeness is often used to establish DOMINANCE and make others feel small or inferior", note: "Psychological manipulation through incivility" },
+                        { type: "Essay Technique", content: "PERSONAL ANECDOTE used as evidence to support larger philosophical argument about human behavior", note: "Narrative persuasion strategy" },
+                        { type: "Call to Action", content: "BE THE CHANGE you want to see - practice courtesy even when others don't reciprocate", note: "Individual responsibility for social improvement" },
+                        { type: "Irony of Situation", content: "Man complaining about 'people with NO MANNERS' while demonstrating the worst manners himself", note: "Hypocrisy in human behavior" },
+                        { type: "Gender Dynamics", content: "Woman maintains DIGNITY despite being publicly humiliated by aggressive male behavior", note: "Gendered aspects of public interactions" },
+                        { type: "Public vs Private", content: "How we behave in PUBLIC SPACES reveals our true character more than private interactions", note: "Public behavior as character test" },
+                        { type: "Lasting Impact", content: "This single incident SHAPED THE AUTHOR'S entire philosophy about the importance of courtesy in society", note: "How one moment can change perspective" }
+                    ]
+                }
+            };
+
+            return lessons[lessonNumber] || lessons['1.1']; // Default to first lesson
+        }
+
+        // Tab switching functionality
+        function showTab(tabName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Show selected section
+            document.getElementById(`${tabName}-section`).classList.add('active');
+
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+
+            // Mark section as completed
+            completedSections.add(tabName);
+            updateProgress();
+        }
+
+        // Load reels content
+        function loadReelsContent() {
+            reelsData = lessonData.reels || [];
+            const reelsViewer = document.getElementById('reels-viewer');
+            reelsViewer.innerHTML = '';
+            
+            reelsData.forEach((reel, index) => {
+                const reelCard = document.createElement('div');
+                reelCard.className = 'reel-card';
+                reelCard.dataset.reelIndex = index;
+                
+                if (index === 0) {
+                    reelCard.classList.add('active');
+                }
+                
+                reelCard.innerHTML = `
+                    <div class="reel-type">${reel.type}</div>
+                    <div class="learned-indicator">
+                        <i class="fas fa-check"></i> Learned
+                    </div>
+                    <h3>${reel.type}</h3>
+                    <div class="reel-content">${reel.content}</div>
+                    <div style="font-size: 0.95rem; font-style: italic; margin-top: 20px;">
+                        💡 ${reel.note}
+                    </div>
+                    <div class="reel-progress">
+                        <div class="reel-progress-bar" style="width: ${((index + 1) / reelsData.length) * 100}%"></div>
+                    </div>
+                `;
+                
+                reelsViewer.appendChild(reelCard);
+            });
+            
+            updateReelCounter();
+        }
+
+        // Reel navigation functions
+        function nextReel() {
+            if (currentReelIndex < reelsData.length - 1) {
+                changeReel(currentReelIndex + 1);
+            } else {
+                // Loop back to beginning
+                changeReel(0);
+                showMessage('🔄 Restarted from the beginning!');
+            }
+        }
+
+        function previousReel() {
+            if (currentReelIndex > 0) {
+                changeReel(currentReelIndex - 1);
+            } else {
+                // Loop to end
+                changeReel(reelsData.length - 1);
+                showMessage('🔄 Jumped to the last reel!');
+            }
+        }
+
+        function changeReel(newIndex) {
+            const currentCard = document.querySelector('.reel-card.active');
+            const newCard = document.querySelector(`[data-reel-index="${newIndex}"]`);
+            
+            if (currentCard) {
+                currentCard.classList.remove('active');
+                currentCard.classList.add('previous');
+                
+                setTimeout(() => {
+                    currentCard.classList.remove('previous');
+                }, 500);
+            }
+            
+            if (newCard) {
+                newCard.classList.add('active');
+                currentReelIndex = newIndex;
+                updateReelCounter();
+            }
+        }
+
+        function updateReelCounter() {
+            const counter = document.getElementById('reel-counter');
+            counter.textContent = `${currentReelIndex + 1} / ${reelsData.length}`;
+        }
+
+        // Reel control functions
+        function shuffleReels() {
+            // Stop auto-play if running
+            stopAutoPlay();
+            
+            // Shuffle the reels data
+            for (let i = reelsData.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [reelsData[i], reelsData[j]] = [reelsData[j], reelsData[i]];
+            }
+            
+            // Reload reels with shuffled order
+            loadReelsContent();
+            currentReelIndex = 0;
+            
+            showMessage('🎲 Reels shuffled for varied learning!');
+            
+            // Mark reels section as active
+            completedSections.add('reels');
+            updateProgress();
+        }
+
+        function autoPlayReels() {
+            const playBtn = event.target;
+            
+            if (autoPlayInterval) {
+                stopAutoPlay();
+            } else {
+                startAutoPlay();
+            }
+        }
+
+        function startAutoPlay() {
+            const playBtn = document.querySelector('.reels-actions .btn:nth-child(2)');
+            playBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+            playBtn.classList.add('auto-play-active');
+            
+            autoPlayInterval = setInterval(() => {
+                nextReel();
+                
+                // Add a subtle animation to indicate auto-play
+                const activeCard = document.querySelector('.reel-card.active');
+                if (activeCard) {
+                    activeCard.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        activeCard.style.transform = 'scale(1)';
+                    }, 200);
+                }
+            }, 4000); // Change reel every 4 seconds
+            
+            showMessage('▶️ Auto-play started! Reels will change every 4 seconds');
+        }
+
+        function stopAutoPlay() {
+            const playBtn = document.querySelector('.reels-actions .btn:nth-child(2)');
+            playBtn.innerHTML = '<i class="fas fa-play"></i> Auto Play';
+            playBtn.classList.remove('auto-play-active');
+            
+            if (autoPlayInterval) {
+                clearInterval(autoPlayInterval);
+                autoPlayInterval = null;
+            }
+        }
+
+        function markAsLearned() {
+            const currentCard = document.querySelector('.reel-card.active');
+            const reelIndex = parseInt(currentCard.dataset.reelIndex);
+            
+            if (learnedReels.has(reelIndex)) {
+                // Un-mark as learned
+                learnedReels.delete(reelIndex);
+                currentCard.classList.remove('learned');
+                showMessage('📖 Marked for review again');
+            } else {
+                // Mark as learned
+                learnedReels.add(reelIndex);
+                currentCard.classList.add('learned');
+                showMessage('✅ Great! Marked as learned');
+                
+                // Auto-advance to next reel after marking as learned
+                setTimeout(() => {
+                    nextReel();
+                }, 1000);
+            }
+            
+            // Update progress
+            completedSections.add('reels');
+            updateProgress();
+        }
+
+        // Keyboard navigation for reels
+        function setupReelsKeyboardNavigation() {
+            document.addEventListener('keydown', function(e) {
+                const reelsSection = document.getElementById('reels-section');
+                if (!reelsSection.classList.contains('active')) return;
+                
+                switch(e.key) {
+                    case 'ArrowDown':
+                    case 'ArrowRight':
+                        e.preventDefault();
+                        nextReel();
+                        break;
+                    case 'ArrowUp':
+                    case 'ArrowLeft':
+                        e.preventDefault();
+                        previousReel();
+                        break;
+                    case ' ': // Spacebar
+                        e.preventDefault();
+                        markAsLearned();
+                        break;
+                    case 'Enter':
+                        e.preventDefault();
+                        autoPlayReels();
+                        break;
+                }
+            });
+        }
+
+        // Load story content
+        function loadStoryContent() {
+            const storyDiv = document.getElementById('story-content');
+            storyDiv.innerHTML = '';
+            
+            lessonData.story.forEach((paragraph, index) => {
+                const p = document.createElement('p');
+                p.innerHTML = `<span class="paragraph-number">${index + 1}</span>${paragraph}`;
+                storyDiv.appendChild(p);
+            });
+        }
+
+        // Load summary content
+        function loadSummaryContent() {
+            const summaryDiv = document.getElementById('summary-content');
+            summaryDiv.innerHTML = `
+                <h3><i class="fas fa-info-circle"></i> Story Summary</h3>
+                <p>${lessonData.summary}</p>
+                <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-color);">
+                    <strong>Author:</strong> ${lessonData.author}<br>
+                    <strong>Genre:</strong> ${lessonData.title.includes('Day') ? 'Short Story' : 'Essay'}<br>
+                    <strong>Reading Level:</strong> Intermediate to Advanced
+                </div>
+            `;
+        }
+
+        // Load key points
+        function loadKeyPointsContent() {
+            const keyPointsDiv = document.getElementById('keypoints-content');
+            keyPointsDiv.innerHTML = '';
+            
+            lessonData.keyPoints.forEach(section => {
+                const keyPointDiv = document.createElement('div');
+                keyPointDiv.className = 'key-point';
+                
+                const title = document.createElement('h4');
+                title.innerHTML = `<i class="fas fa-lightbulb"></i> ${section.title}`;
+                keyPointDiv.appendChild(title);
+                
+                const list = document.createElement('ul');
+                section.points.forEach(point => {
+                    const li = document.createElement('li');
+                    li.textContent = point;
+                    list.appendChild(li);
+                });
+                keyPointDiv.appendChild(list);
+                keyPointsDiv.appendChild(keyPointDiv);
+            });
+        }
+
+        // Load flashcards
+        function loadFlashcardsContent() {
+            const flashcardsDiv = document.getElementById('flashcards-content');
+            flashcardsDiv.innerHTML = '';
+            
+            lessonData.flashcards.forEach((card, index) => {
+                const flashcardDiv = document.createElement('div');
+                flashcardDiv.className = 'flashcard';
+                flashcardDiv.dataset.cardId = index;
+                
+                flashcardDiv.innerHTML = `
+                    <div class="flashcard-face flashcard-front">
+                        <h4>Question ${index + 1}</h4>
+                        <p>${card.front}</p>
+                        <small>Click to reveal answer</small>
+                    </div>
+                    <div class="flashcard-face flashcard-back">
+                        <h4>Answer</h4>
+                        <p>${card.back}</p>
+                        <small>Click to see question</small>
+                    </div>
+                `;
+                
+                flashcardDiv.addEventListener('click', () => {
+                    flashcardDiv.classList.toggle('flipped');
+                });
+                
+                flashcardsDiv.appendChild(flashcardDiv);
+            });
+        }
+
+        // Load MCQ content
+        function loadMCQContent() {
+            const mcqDiv = document.getElementById('mcq-content');
+            mcqDiv.innerHTML = '';
+            totalQuestions = lessonData.mcq.length;
+            
+            lessonData.mcq.forEach((question, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'mcq-question';
+                questionDiv.dataset.questionId = index;
+                
+                let optionsHTML = '';
+                question.options.forEach((option, optIndex) => {
+                    optionsHTML += `
+                        <div class="option" data-option="${optIndex}">
+                            <span class="option-letter">${String.fromCharCode(65 + optIndex)}</span>
+                            <span>${option}</span>
+                        </div>
+                    `;
+                });
+                
+                questionDiv.innerHTML = `
+                    <div class="question-header">
+                        <span class="question-number">Q${index + 1}</span>
+                        <span class="question-text">${question.question}</span>
+                    </div>
+                    <div class="options-container">
+                        ${optionsHTML}
+                    </div>
+                    <div class="explanation">
+                        <h5><i class="fas fa-lightbulb"></i> Explanation:</h5>
+                        <p>${question.explanation}</p>
+                    </div>
+                `;
+                
+                // Add click handlers for options
+                const options = questionDiv.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.addEventListener('click', () => {
+                        // Remove selected class from all options in this question
+                        options.forEach(opt => opt.classList.remove('selected'));
+                        // Add selected class to clicked option
+                        option.classList.add('selected');
+                    });
+                });
+                
+                mcqDiv.appendChild(questionDiv);
+            });
+        }
+
+        // Load timeline content
+        function loadTimelineContent() {
+            const timelineDiv = document.getElementById('timeline-content');
+            timelineDiv.innerHTML = '';
+            
+            lessonData.timeline.forEach((item, index) => {
+                const timelineItem = document.createElement('div');
+                timelineItem.className = 'timeline-item';
+                
+                timelineItem.innerHTML = `
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h4>${item.event}</h4>
+                        <p>${item.description}</p>
+                    </div>
+                `;
+                
+                timelineDiv.appendChild(timelineItem);
+            });
+        }
+
+        // Load concept map
+        function loadConceptMapContent() {
+            const conceptMapDiv = document.getElementById('concept-map-content');
+            conceptMapDiv.innerHTML = '';
+            
+            // Add central concept
+            const centralDiv = document.createElement('div');
+            centralDiv.className = 'central-concept';
+            centralDiv.textContent = lessonData.conceptMap.central;
+            conceptMapDiv.appendChild(centralDiv);
+            
+            // Add concept nodes
+            lessonData.conceptMap.nodes.forEach((node, index) => {
+                const nodeDiv = document.createElement('div');
+                nodeDiv.className = 'concept-node';
+                nodeDiv.style.left = `${node.x}px`;
+                nodeDiv.style.top = `${node.y}px`;
+                nodeDiv.textContent = node.text;
+                
+                nodeDiv.addEventListener('click', () => {
+                    nodeDiv.style.background = 'var(--info-color)';
+                    nodeDiv.style.color = 'white';
+                    setTimeout(() => {
+                        nodeDiv.style.background = 'white';
+                        nodeDiv.style.color = 'var(--text-primary)';
+                    }, 1000);
+                });
+                
+                conceptMapDiv.appendChild(nodeDiv);
+            });
+        }
+
+        // Load literary devices
+        function loadLiteraryDevicesContent() {
+            const devicesDiv = document.getElementById('devices-content');
+            devicesDiv.innerHTML = '';
+            
+            lessonData.literaryDevices.forEach(device => {
+                const deviceDiv = document.createElement('div');
+                deviceDiv.className = 'device-card';
+                
+                deviceDiv.innerHTML = `
+                    <div class="device-name">${device.name}</div>
+                    <div class="device-definition">${device.definition}</div>
+                    <div class="device-example">
+                        <strong>Example:</strong> ${device.example}
+                    </div>
+                `;
+                
+                devicesDiv.appendChild(deviceDiv);
+            });
+        }
+
+        // Quiz functionality
+        function checkAllAnswers() {
+            quizScore = 0;
+            const questions = document.querySelectorAll('.mcq-question');
+            
+            questions.forEach((questionDiv, index) => {
+                const selectedOption = questionDiv.querySelector('.option.selected');
+                const correctIndex = lessonData.mcq[index].correct;
+                const options = questionDiv.querySelectorAll('.option');
+                const explanation = questionDiv.querySelector('.explanation');
+                
+                if (selectedOption) {
+                    const selectedIndex = parseInt(selectedOption.dataset.option);
+                    
+                    if (selectedIndex === correctIndex) {
+                        questionDiv.classList.add('correct');
+                        selectedOption.classList.add('correct');
+                        quizScore++;
+                    } else {
+                        questionDiv.classList.add('incorrect');
+                        selectedOption.classList.add('incorrect');
+                        options[correctIndex].classList.add('correct');
+                    }
+                } else {
+                    options[correctIndex].classList.add('correct');
+                }
+                
+                explanation.classList.add('show');
+            });
+            
+            showQuizResults();
+        }
+
+        function showQuizResults() {
+            const percentage = Math.round((quizScore / totalQuestions) * 100);
+            const scoreDisplay = document.getElementById('score-display');
+            scoreDisplay.innerHTML = `
+                <i class="fas fa-trophy"></i>
+                Quiz Complete! You scored ${quizScore}/${totalQuestions} (${percentage}%)
+                ${percentage >= 80 ? ' Excellent work! 🎉' : percentage >= 60 ? ' Good job! Keep practicing! 💪' : ' Keep studying and try again! 📚'}
+            `;
+            scoreDisplay.classList.add('show');
+            
+            // Update progress
+            completedSections.add('mcq');
+            updateProgress();
+        }
+
+        function resetQuiz() {
+            const questions = document.querySelectorAll('.mcq-question');
+            questions.forEach(questionDiv => {
+                questionDiv.classList.remove('correct', 'incorrect');
+                const options = questionDiv.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                questionDiv.querySelector('.explanation').classList.remove('show');
+            });
+            
+            document.getElementById('score-display').classList.remove('show');
+            quizScore = 0;
+        }
+
+        // Flashcard functions
+        function shuffleFlashcards() {
+            const flashcardsContainer = document.getElementById('flashcards-content');
+            const flashcards = Array.from(flashcardsContainer.children);
+            
+            // Shuffle array
+            for (let i = flashcards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [flashcards[i], flashcards[j]] = [flashcards[j], flashcards[i]];
+            }
+            
+            // Clear container and re-add shuffled cards
+            flashcardsContainer.innerHTML = '';
+            flashcards.forEach(card => {
+                card.classList.remove('flipped');
+                flashcardsContainer.appendChild(card);
+            });
+            
+            showMessage('Flashcards shuffled! 🔀');
+        }
+
+        function resetFlashcards() {
+            const flashcards = document.querySelectorAll('.flashcard');
+            flashcards.forEach(card => card.classList.remove('flipped'));
+            showMessage('All flashcards reset! 🔄');
+        }
+
+        // Progress tracking
+        function updateProgress() {
+            const totalSections = 9; // Total number of learning sections (including reels)
+            const progress = Math.round((completedSections.size / totalSections) * 100);
+            const progressRing = document.getElementById('progress-ring');
+            
+            progressRing.dataset.progress = progress;
+            progressRing.style.background = `conic-gradient(var(--success-color) ${progress * 3.6}deg, var(--border-color) ${progress * 3.6}deg)`;
+            
+            if (progress === 100) {
+                showMessage('🎉 Congratulations! You\'ve completed the entire lesson including reels!');
+                progressRing.innerHTML = '<i class="fas fa-crown" style="color: gold;"></i>';
+            }
+        }
+
+        // Utility functions
+        function goBack() {
+            if (confirm('Are you sure you want to go back? Your progress will be saved.')) {
+                localStorage.setItem('lessonProgress', JSON.stringify({
+                    lesson: currentLesson.number,
+                    completedSections: Array.from(completedSections),
+                    score: quizScore
+                }));
+                window.location.href = 'index.html';
+            }
+        }
+
+        function showMessage(message) {
+            const messageEl = document.createElement('div');
+            messageEl.className = 'toast-message';
+            messageEl.textContent = message;
+            messageEl.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--success-color);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 25px;
+                z-index: 9999;
+                animation: slideUp 0.5s ease;
+                box-shadow: var(--shadow-lg);
+            `;
+            
+            document.body.appendChild(messageEl);
+            
+            setTimeout(() => {
+                messageEl.remove();
+            }, 3000);
+        }
+
+        function initializeEventListeners() {
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    goBack();
+                }
+                
+                // Number keys 1-9 for quick tab switching
+                if (e.key >= '1' && e.key <= '9') {
+                    const tabIndex = parseInt(e.key) - 1;
+                    const tabs = ['story', 'summary', 'keypoints', 'flashcards', 'mcq', 'timeline', 'concept-map', 'devices', 'reels'];
+                    if (tabs[tabIndex]) {
+                        showTab(tabs[tabIndex]);
+                    }
+                }
+            });
+            
+            // Setup reels keyboard navigation
+            setupReelsKeyboardNavigation();
+            
+            // Load saved progress
+            const savedProgress = localStorage.getItem('lessonProgress');
+            if (savedProgress) {
+                const progress = JSON.parse(savedProgress);
+                if (progress.lesson === currentLesson.number) {
+                    progress.completedSections.forEach(section => {
+                        completedSections.add(section);
+                    });
+                    quizScore = progress.score || 0;
+                    if (progress.learnedReels) {
+                        progress.learnedReels.forEach(reelIndex => {
+                            learnedReels.add(reelIndex);
+                        });
+                    }
+                    updateProgress();
+                }
+            }
+        }
+
+        // Auto-save progress every 30 seconds
+        setInterval(() => {
+            if (completedSections.size > 0) {
+                localStorage.setItem('lessonProgress', JSON.stringify({
+                    lesson: currentLesson.number,
+                    completedSections: Array.from(completedSections),
+                    score: quizScore,
+                    learnedReels: Array.from(learnedReels),
+                    currentReelIndex: currentReelIndex,
+                    timestamp: new Date().getTime()
+                }));
+            }
+        }, 30000);
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            stopAutoPlay();
+        });
+
+        // Fullscreen reels functionality
+        function openFullscreenReels() {
+            const fullscreenDiv = document.getElementById('fullscreen-reels');
+            fullscreenReelsData = lessonData.reels || [];
+            fullscreenCurrentIndex = currentReelIndex;
+            
+            // Load fullscreen reels
+            loadFullscreenReels();
+            
+            // Show fullscreen
+            fullscreenDiv.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Setup touch events
+            setupFullscreenTouchEvents();
+            
+            showMessage('🎬 Fullscreen reels activated! Swipe to navigate');
+        }
+
+        function closeFullscreenReels() {
+            const fullscreenDiv = document.getElementById('fullscreen-reels');
+            fullscreenDiv.classList.remove('active');
+            document.body.style.overflow = '';
+            
+            // Update main reels to current position
+            currentReelIndex = fullscreenCurrentIndex;
+            changeReel(currentReelIndex);
+        }
+
+        function loadFullscreenReels() {
+            const container = document.getElementById('fullscreen-reels-container');
+            container.innerHTML = '';
+            
+            if (fullscreenReelsData.length === 0) return;
+            
+            const currentReel = fullscreenReelsData[fullscreenCurrentIndex];
+            const reelCard = document.createElement('div');
+            reelCard.className = 'fullscreen-reel-card';
+            
+            // Apply the same gradient pattern as regular reels
+            const gradientClass = fullscreenCurrentIndex % 8;
+            const gradients = [
+                'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+                'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+                'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+                'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+                'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)',
+                'linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)'
+            ];
+            
+            reelCard.style.background = gradients[gradientClass];
+            
+            // Adjust text color for light backgrounds
+            if (gradientClass === 5 || gradientClass === 6) {
+                reelCard.style.color = 'var(--text-primary)';
+            }
+            
+            reelCard.innerHTML = `
+                <div class="reel-type">${currentReel.type}</div>
+                <h3>${currentReel.type}</h3>
+                <div class="reel-content">${currentReel.content}</div>
+                <div style="font-size: 1.1rem; font-style: italic; margin-top: 30px; opacity: 0.9;">
+                    💡 ${currentReel.note}
+                </div>
+            `;
+            
+            container.appendChild(reelCard);
+            
+            // Update info display
+            document.getElementById('fullscreen-info').textContent = 
+                `${fullscreenCurrentIndex + 1} of ${fullscreenReelsData.length} • ${currentLesson.title}`;
+        }
+
+        function setupFullscreenTouchEvents() {
+            const container = document.getElementById('fullscreen-reels-container');
+            
+            // Touch events for mobile swiping
+            container.addEventListener('touchstart', (e) => {
+                touchStartY = e.touches[0].clientY;
+            });
+            
+            container.addEventListener('touchend', (e) => {
+                touchEndY = e.changedTouches[0].clientY;
+                handleFullscreenSwipe();
+            });
+            
+            // Keyboard events
+            document.addEventListener('keydown', handleFullscreenKeyboard);
+        }
+
+        function handleFullscreenSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartY - touchEndY;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    // Swipe up - next reel
+                    nextFullscreenReel();
+                } else {
+                    // Swipe down - previous reel
+                    previousFullscreenReel();
+                }
+            }
+        }
+
+        function handleFullscreenKeyboard(e) {
+            const fullscreenDiv = document.getElementById('fullscreen-reels');
+            if (!fullscreenDiv.classList.contains('active')) return;
+            
+            switch(e.key) {
+                case 'Escape':
+                    e.preventDefault();
+                    closeFullscreenReels();
+                    break;
+                case 'ArrowUp':
+                case 'ArrowLeft':
+                    e.preventDefault();
+                    previousFullscreenReel();
+                    break;
+                case 'ArrowDown':
+                case 'ArrowRight':
+                    e.preventDefault();
+                    nextFullscreenReel();
+                    break;
+                case ' ':
+                    e.preventDefault();
+                    // Toggle fullscreen reel as learned
+                    const reelIndex = fullscreenCurrentIndex;
+                    if (learnedReels.has(reelIndex)) {
+                        learnedReels.delete(reelIndex);
+                        showMessage('📖 Removed from learned');
+                    } else {
+                        learnedReels.add(reelIndex);
+                        showMessage('✅ Marked as learned');
+                    }
+                    break;
+            }
+        }
+
+        function nextFullscreenReel() {
+            if (fullscreenCurrentIndex < fullscreenReelsData.length - 1) {
+                animateFullscreenTransition('up');
+                fullscreenCurrentIndex++;
+            } else {
+                // Loop to beginning
+                animateFullscreenTransition('up');
+                fullscreenCurrentIndex = 0;
+            }
+            setTimeout(() => loadFullscreenReels(), 250);
+        }
+
+        function previousFullscreenReel() {
+            if (fullscreenCurrentIndex > 0) {
+                animateFullscreenTransition('down');
+                fullscreenCurrentIndex--;
+            } else {
+                // Loop to end
+                animateFullscreenTransition('down');
+                fullscreenCurrentIndex = fullscreenReelsData.length - 1;
+            }
+            setTimeout(() => loadFullscreenReels(), 250);
+        }
+
+        function animateFullscreenTransition(direction) {
+            const currentCard = document.querySelector('.fullscreen-reel-card');
+            if (currentCard) {
+                currentCard.classList.add(direction === 'up' ? 'swipe-up' : 'swipe-down');
+            }
+        }
+    </script>
+</body>
+</html>
